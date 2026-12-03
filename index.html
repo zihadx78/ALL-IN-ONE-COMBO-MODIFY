@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All-in-One Text Toolkit</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #0f172a;
+            overflow-x: hidden;
+        }
+        #bgVideo {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            object-fit: cover;
+            z-index: -1;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.90);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+            max-width: 680px;
+            width: 100%;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        h2 {
+            text-align: center;
+            color: #1e293b;
+            margin-top: 0;
+            margin-bottom: 18px;
+        }
+        .nav-tabs {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-bottom: 22px;
+            background: rgba(226, 232, 240, 0.8);
+            padding: 6px;
+            border-radius: 10px;
+        }
+        .tab-btn {
+            padding: 10px 6px;
+            border: none;
+            border-radius: 8px;
+            background: transparent;
+            color: #334155;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .tab-btn.active {
+            background: #2563eb;
+            color: white;
+            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
+        }
+        .tool-section {
+            display: none;
+        }
+        .tool-section.active {
+            display: block;
+        }
+        .form-group {
+            margin-bottom: 16px;
+        }
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: #1e293b;
+            font-size: 14px;
+        }
+        input[type="file"], input[type="number"], input[type="text"], select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            background: white;
+            font-size: 14px;
+        }
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 16px;
+            font-size: 14px;
+            color: #1e293b;
+            font-weight: 600;
+        }
+        .checkbox-group input {
+            width: auto;
+            transform: scale(1.15);
+        }
+        .action-btn {
+            width: 100%;
+            padding: 12px;
+            background: #10b981;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .action-btn:hover {
+            background: #059669;
+        }
+        .result-box {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(241, 245, 249, 0.95);
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            display: none;
+        }
+        .stats {
+            margin-bottom: 12px;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #0f172a;
+        }
+        .dl-btn {
+            width: 100%;
+            padding: 10px;
+            margin-top: 8px;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .btn-blue { background: #2563eb; }
+        .btn-blue:hover { background: #1d4ed8; }
+        .btn-orange { background: #ea580c; }
+        .btn-orange:hover { background: #c2410c; }
+        .row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        @media (max-width: 520px) {
+            .nav-tabs { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+<video id="bgVideo" autoplay loop muted playsinline>
+    <source src="bg.mp4" type="video/mp4">
+</video>
+
+<div class="container">
+    <h2>All-in-One Text Toolkit</h2>
+
+    <div class="nav-tabs">
+        <button class="tab-btn active" onclick="switchTab('urlCleaner', this)">1. URL & Info Cleaner</button>
+        <button class="tab-btn" onclick="switchTab('fileMerger', this)">2. File Merger</button>
+        <button class="tab-btn" onclick="switchTab('dupRemover', this)">3. Duplicate Remover</button>
+        <button class="tab-btn" onclick="switchTab('lineCutter', this)">4. Line Cutter</button>
+    </div>
+
+    <!-- 1. URL & Extra Info Cleaner -->
+    <div id="urlCleaner" class="tool-section active">
+        <div class="form-group">
+            <label>Select Text File (.txt) with URL or Extra Info:</label>
+            <input type="file" id="ucFile" accept=".txt">
+        </div>
+        <div class="checkbox-group">
+            <input type="checkbox" id="ucRemoveDup" checked>
+            <label for="ucRemoveDup" style="margin:0;">Auto-remove duplicate email:pass / user:pass</label>
+        </div>
+        <button class="action-btn" onclick="runUrlCleaner()">Clean & Extract (Mail:Pass / User:Pass)</button>
+        <div class="result-box" id="ucResult">
+            <div class="stats" id="ucStats"></div>
+            <button class="dl-btn btn-blue" onclick="downloadText(ucCleanData, 'cleaned_mail_pass.txt')">Download Cleaned File</button>
+        </div>
+    </div>
+
+    <!-- 2. Unlimited File Merger -->
+    <div id="fileMerger" class="tool-section">
+        <div class="form-group">
+            <label>Select Multiple Text Files (Unlimited .txt files):</label>
+            <input type="file" id="fmFiles" accept=".txt" multiple>
+        </div>
+        <div class="checkbox-group">
+            <input type="checkbox" id="fmRemoveEmpty" checked>
+            <label for="fmRemoveEmpty" style="margin:0;">Remove blank/empty lines while merging</label>
+        </div>
+        <button class="action-btn" onclick="runFileMerger()">Merge All Files</button>
+        <div class="result-box" id="fmResult">
+            <div class="stats" id="fmStats"></div>
+            <button class="dl-btn btn-blue" onclick="downloadText(fmMergedData, 'merged_all_files.txt')">Download Merged File</button>
+        </div>
+    </div>
+
+    <!-- 3. Duplicate Remover -->
+    <div id="dupRemover" class="tool-section">
+        <div class="form-group">
+            <label>Select Text File (.txt):</label>
+            <input type="file" id="drFile" accept=".txt">
+        </div>
+        <div class="form-group">
+            <label>Detection Mode:</label>
+            <select id="drMode">
+                <option value="email">Match by Email Address Only</option>
+                <option value="line">Match by Exact Full Line</option>
+            </select>
+        </div>
+        <button class="action-btn" onclick="runDupRemover()">Remove Duplicates</button>
+        <div class="result-box" id="drResult">
+            <div class="stats" id="drStats"></div>
+            <button class="dl-btn btn-blue" onclick="downloadText(drUniqueData, 'unique_clean.txt')">Download Unique (Clean) File</button>
+            <button class="dl-btn btn-orange" onclick="downloadText(drDupData, 'duplicates_removed.txt')">Download Duplicate File</button>
+        </div>
+    </div>
+
+    <!-- 4. Advanced Line Cutter -->
+    <div id="lineCutter" class="tool-section">
+        <div class="form-group">
+            <label>Select Text File (.txt):</label>
+            <input type="file" id="lcFile" accept=".txt" onchange="previewLineCount()">
+            <small id="lcTotalPreview" style="color:#2563eb; font-weight:bold;"></small>
+        </div>
+        <div class="form-group">
+            <label>Select Action Mode:</label>
+            <select id="lcMode" onchange="toggleLcInputs()">
+                <option value="first">Remove First N Lines</option>
+                <option value="last">Remove Last N Lines</option>
+                <option value="range">Remove Middle / Range (Start to End)</option>
+                <option value="extract">Extract Only Range (Keep Start to End, Remove Rest)</option>
+                <option value="custom">Remove Specific Lines / Ranges (e.g. 5, 10, 50-100)</option>
+            </select>
+        </div>
+        <div class="form-group" id="lcSingleGroup">
+            <label id="lcSingleLabel">Number of lines to remove:</label>
+            <input type="number" id="lcCount" min="1" placeholder="e.g. 3670">
+        </div>
+        <div class="row-2" id="lcRangeGroup" style="display:none; margin-bottom:16px;">
+            <div>
+                <label>From Line:</label>
+                <input type="number" id="lcStart" min="1" placeholder="e.g. 360">
+            </div>
+            <div>
+                <label>To Line:</label>
+                <input type="number" id="lcEnd" min="1" placeholder="e.g. 970">
+            </div>
+        </div>
+        <div class="form-group" id="lcCustomGroup" style="display:none;">
+            <label>Enter line numbers or ranges (comma separated):</label>
+            <input type="text" id="lcCustom" placeholder="e.g. 1, 5, 100-250, 5000">
+        </div>
+        <button class="action-btn" onclick="runLineCutter()">Process & Split Lines</button>
+        <div class="result-box" id="lcResult">
+            <div class="stats" id="lcStats"></div>
+            <button class="dl-btn btn-blue" onclick="downloadText(lcKeptData, 'remaining_kept_lines.txt')">Download Main (Kept) File</button>
+            <button class="dl-btn btn-orange" onclick="downloadText(lcRemovedData, 'removed_extra_lines.txt')">Download Removed (Extra) File</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    function switchTab(tabId, btn) {
+        document.querySelectorAll('.tool-section').forEach(el => el.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+        btn.classList.add('active');
+    }
+
+    function downloadText(linesArray, filename) {
+        if (!linesArray || !linesArray.length) {
+            alert("No data available to download!");
+            return;
+        }
+        const blob = new Blob([linesArray.join('\n')], { type: "text/plain;charset=utf-8" });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = filename;
+        link.click();
+    }
+
+    // --- 1. Smart URL & Extra Info Cleaner ---
+    let ucCleanData = [];
+    function extractCredential(line) {
+        let s = line.trim();
+        if (!s) return null;
+
+        // Cut off extra trailing metadata separated by | or tab or multiple spaces
+        // Example: "lesfresh38@gmail.com:Lesfresh1 | userName = ..." -> "lesfresh38@gmail.com:Lesfresh1"
+        s = s.split(/\s*\|\s*|\t|\s{2,}/)[0].trim();
+
+        // Remove leading URL protocol & domain if attached with : or /
+        // Example: "http://www.ourtime.com/:frankpatterson123@outlook.com:italian1"
+        s = s.replace(/^https?:\/\/[^\/\s]+\/?[:;|]?/i, '');
+        // Also handle domain without http:// like "www.site.com:user:pass" or "site.com/login:user:pass"
+        s = s.replace(/^(?:www\.)?[a-zA-Z0-9-]+\.[a-zA-Z]{2,}(?:\/[^:\s]*)?[:;|]/i, '');
+
+        // Normalize semicolon to colon if used as user;pass
+        if (!s.includes(':') && s.includes(';')) {
+            s = s.replace(';', ':');
+        }
+
+        // Priority 1: Match email:password pattern anywhere in the cleaned segment
+        const emailPassMatch = s.match(/([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}:[^\s|]+)/);
+        if (emailPassMatch) {
+            return emailPassMatch[1];
+        }
+
+        // Priority 2: Match username:password (exactly 2 parts separated by :)
+        const parts = s.split(':');
+        if (parts.length >= 2) {
+            const user = parts[parts.length - 2].trim();
+            const pass = parts[parts.length - 1].trim();
+            if (user && pass && !user.startsWith('//')) {
+                return `${user}:${pass}`;
+            }
+        }
+        return null;
+    }
+
+    function runUrlCleaner() {
+        const file = document.getElementById('ucFile').files[0];
+        if (!file) return alert("Please select a .txt file!");
+        const removeDup = document.getElementById('ucRemoveDup').checked;
+
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const lines = e.target.result.split(/\r?\n/);
+            const seen = new Set();
+            ucCleanData = [];
+            let totalRaw = 0;
+            let extractedCount = 0;
+
+            lines.forEach(line => {
+                if (!line.trim()) return;
+                totalRaw++;
+                const cred = extractCredential(line);
+                if (cred) {
+                    extractedCount++;
+                    const key = cred.toLowerCase();
+                    if (removeDup) {
+                        if (!seen.has(key)) {
+                            seen.add(key);
+                            ucCleanData.push(cred);
+                        }
+                    } else {
+                        ucCleanData.push(cred);
+                    }
+                }
+            });
+
+            document.getElementById('ucStats').innerHTML = `
+                <strong>Total Input Lines:</strong> ${totalRaw}<br>
+                <strong>Valid Mail:Pass / User:Pass Found:</strong> ${extractedCount}<br>
+                <strong>Final Saved Lines:</strong> ${ucCleanData.length}
+            `;
+            document.getElementById('ucResult').style.display = 'block';
+        };
+        reader.readAsText(file);
+    }
+
+    // --- 2. Unlimited File Merger ---
+    let fmMergedData = [];
+    async function runFileMerger() {
+        const files = document.getElementById('fmFiles').files;
+        if (!files.length) return alert("Please select at least 1 .txt file!");
+        const removeEmpty = document.getElementById('fmRemoveEmpty').checked;
+
+        fmMergedData = [];
+        for (let i = 0; i < files.length; i++) {
+            const text = await files[i].text();
+            const lines = text.split(/\r?\n/);
+            lines.forEach(l => {
+                if (removeEmpty && !l.trim()) return;
+                fmMergedData.push(l);
+            });
+        }
+
+        document.getElementById('fmStats').innerHTML = `
+            <strong>Total Files Merged:</strong> ${files.length}<br>
+            <strong>Total Combined Lines:</strong> ${fmMergedData.length}
+        `;
+        document.getElementById('fmResult').style.display = 'block';
+    }
+
+    // --- 3. Duplicate Remover ---
+    let drUniqueData = [];
+    let drDupData = [];
+    function runDupRemover() {
+        const file = document.getElementById('drFile').files[0];
+        if (!file) return alert("Please select a .txt file!");
+        const mode = document.getElementById('drMode').value;
+
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const lines = e.target.result.split(/\r?\n/);
+            const seen = new Set();
+            drUniqueData = [];
+            drDupData = [];
+            let total = 0;
+            const emailRegex = /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/;
+
+            lines.forEach(line => {
+                const trimmed = line.trim();
+                if (!trimmed) return;
+                total++;
+                let key = trimmed.toLowerCase();
+                if (mode === 'email') {
+                    const m = trimmed.match(emailRegex);
+                    if (m) key = m[0].toLowerCase();
+                }
+                if (seen.has(key)) {
+                    drDupData.push(trimmed);
+                } else {
+                    seen.add(key);
+                    drUniqueData.push(trimmed);
+                }
+            });
+
+            document.getElementById('drStats').innerHTML = `
+                <strong>Total Valid Lines:</strong> ${total}<br>
+                <strong>Unique (Clean) Lines:</strong> ${drUniqueData.length}<br>
+                <strong>Duplicate Lines:</strong> ${drDupData.length}
+            `;
+            document.getElementById('drResult').style.display = 'block';
+        };
+        reader.readAsText(file);
+    }
+
+    // --- 4. Advanced Line Cutter ---
+    let lcAllLines = [];
+    let lcKeptData = [];
+    let lcRemovedData = [];
+
+    function previewLineCount() {
+        const file = document.getElementById('lcFile').files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            lcAllLines = e.target.result.split(/\r?\n/);
+            if (lcAllLines.length && lcAllLines[lcAllLines.length - 1] === '') lcAllLines.pop();
+            document.getElementById('lcTotalPreview').innerText = `Total lines in file: ${lcAllLines.length}`;
+        };
+        reader.readAsText(file);
+    }
+
+    function toggleLcInputs() {
+        const mode = document.getElementById('lcMode').value;
+        document.getElementById('lcSingleGroup').style.display = (mode === 'first' || mode === 'last') ? 'block' : 'none';
+        document.getElementById('lcRangeGroup').style.display = (mode === 'range' || mode === 'extract') ? 'grid' : 'none';
+        document.getElementById('lcCustomGroup').style.display = (mode === 'custom') ? 'block' : 'none';
+    }
+
+    function runLineCutter() {
+        if (!lcAllLines.length) return alert("Please select a .txt file first!");
+        const mode = document.getElementById('lcMode').value;
+        const total = lcAllLines.length;
+        const removeSet = new Set();
+
+        if (mode === 'first') {
+            const n = parseInt(document.getElementById('lcCount').value);
+            if (!n || n < 1) return alert("Enter a valid number!");
+            for (let i = 0; i < Math.min(n, total); i++) removeSet.add(i);
+        } else if (mode === 'last') {
+            const n = parseInt(document.getElementById('lcCount').value);
+            if (!n || n < 1) return alert("Enter a valid number!");
+            for (let i = Math.max(0, total - n); i < total; i++) removeSet.add(i);
+        } else if (mode === 'range' || mode === 'extract') {
+            const s = parseInt(document.getElementById('lcStart').value);
+            const e = parseInt(document.getElementById('lcEnd').value);
+            if (!s || !e || s < 1 || e < s) return alert("Enter valid start and end line numbers!");
+            for (let i = 0; i < total; i++) {
+                const lineNum = i + 1;
+                const inRange = (lineNum >= s && lineNum <= e);
+                if (mode === 'range' && inRange) removeSet.add(i);
+                if (mode === 'extract' && !inRange) removeSet.add(i);
+            }
+        } else if (mode === 'custom') {
+            const raw = document.getElementById('lcCustom').value;
+            if (!raw.trim()) return alert("Enter line numbers or ranges!");
+            raw.split(',').forEach(part => {
+                part = part.trim();
+                if (part.includes('-')) {
+                    const [a, b] = part.split('-').map(Number);
+                    if (a && b && b >= a) {
+                        for (let k = a; k <= b; k++) if (k >= 1 && k <= total) removeSet.add(k - 1);
+                    }
+                } else {
+                    const num = Number(part);
+                    if (num >= 1 && num <= total) removeSet.add(num - 1);
+                }
+            });
+        }
+
+        lcKeptData = [];
+        lcRemovedData = [];
+        for (let i = 0; i < total; i++) {
+            if (removeSet.has(i)) lcRemovedData.push(lcAllLines[i]);
+            else lcKeptData.push(lcAllLines[i]);
+        }
+
+        document.getElementById('lcStats').innerHTML = `
+            <strong>Total Original Lines:</strong> ${total}<br>
+            <strong>Main (Kept) Lines:</strong> ${lcKeptData.length}<br>
+            <strong>Removed (Extra) Lines:</strong> ${lcRemovedData.length}
+        `;
+        document.getElementById('lcResult').style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
