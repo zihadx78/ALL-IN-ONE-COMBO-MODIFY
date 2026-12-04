@@ -1,1 +1,1319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TextForge 6-in-1 Pro — All-in-One Text & URL Processing Suite</title>
+<style>
+  :root {
+    --bg: #080c14;
+    --surface: #0f172a;
+    --surface-2: #162033;
+    --border: #24324d;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --primary: #6366f1;
+    --primary-hover: #4f46e5;
+    --success: #10b981;
+    --success-hover: #059669;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  code, pre, textarea.mono, input.mono, .mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  }
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(8, 12, 20, 0.95);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 20px;
+  }
+  .header-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-logo {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6, #10b981);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    color: #fff;
+    font-size: 16px;
+  }
+  .brand-title { font-size: 18px; font-weight: 700; color: #fff; }
+  .brand-title span { color: #818cf8; }
+  .badge {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(99, 102, 241, 0.16);
+    color: #a5b4fc;
+    border: 1px solid rgba(99, 102, 241, 0.35);
+    font-weight: 600;
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .nav-btn {
+    background: var(--surface);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 8px 13px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .nav-btn:hover { color: #fff; border-color: #475569; }
+  .nav-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  main {
+    flex: 1;
+    max-width: 1280px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 24px 20px 48px;
+  }
+  .tool-section { display: none; }
+  .tool-section.active { display: block; }
+  .section-head { margin-bottom: 20px; }
+  .section-head h1 { font-size: 22px; font-weight: 700; color: #fff; }
+  .section-head p { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  @media (min-width: 960px) {
+    .grid-2 { grid-template-columns: 5fr 7fr; }
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+  }
+  .card + .card { margin-top: 16px; }
+  label.field-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+  input[type="file"], input[type="text"], input[type="number"], select, textarea {
+    width: 100%;
+    background: #090e1a;
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 13px;
+    outline: none;
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--primary); }
+  .radio-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .radio-row.cols-2 { grid-template-columns: repeat(2, 1fr); }
+  .radio-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: #090e1a;
+    border: 1px solid var(--border);
+    padding: 10px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+  }
+  .radio-box input { width: auto; accent-color: var(--primary); }
+  .check-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text);
+    margin-top: 12px;
+    cursor: pointer;
+  }
+  .check-row input { width: 16px; height: 16px; accent-color: var(--primary); }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: none;
+    border-radius: 10px;
+    padding: 11px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.15s;
+    color: #fff;
+  }
+  .btn-full { width: 100%; margin-top: 16px; }
+  .btn-primary { background: var(--primary); }
+  .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+  .btn-success { background: var(--success); }
+  .btn-success:hover:not(:disabled) { background: var(--success-hover); }
+  .btn-warning { background: #d97706; }
+  .btn-warning:hover:not(:disabled) { background: #b45309; }
+  .btn-danger { background: #dc2626; }
+  .btn-danger:hover:not(:disabled) { background: #b91c1c; }
+  .btn:disabled {
+    background: #1e293b;
+    color: #64748b;
+    cursor: not-allowed;
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .stats-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+  .stat-box {
+    background: #090e1a;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+  }
+  .stat-title { font-size: 11px; color: var(--muted); }
+  .stat-val { font-size: 20px; font-weight: 700; margin-top: 4px; color: #fff; }
+  .stat-val.green { color: #34d399; }
+  .stat-val.amber { color: #fbbf24; }
+  .stat-val.red { color: #f87171; }
+  .progress-wrap {
+    width: 100%;
+    height: 10px;
+    background: #090e1a;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+  .progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #6366f1, #10b981);
+    transition: width 0.15s;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    font-size: 12px;
+  }
+  th, td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+  }
+  th {
+    background: #090e1a;
+    color: var(--muted);
+    font-size: 11px;
+    text-transform: uppercase;
+  }
+  .right { text-align: right; }
+  .flex-between {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .btn-row .btn { flex: 1; min-width: 180px; }
+  .hint { font-size: 11px; color: var(--muted); margin-top: 6px; }
+  .smart-name {
+    font-size: 11px;
+    color: #a5b4fc;
+    background: rgba(99, 102, 241, 0.12);
+    border: 1px solid rgba(99, 102, 241, 0.25);
+    padding: 6px 10px;
+    border-radius: 8px;
+    margin-top: 10px;
+    word-break: break-all;
+  }
+  .two-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .mt-12 { margin-top: 12px; }
+  .hidden { display: none !important; }
 
+  /* Aurora Prism glass theme */
+  :root {
+    --bg:#080817; --surface:rgba(18,20,48,.46); --surface-2:rgba(29,31,69,.58);
+    --border:rgba(170,160,255,.30); --text:#f5f3ff; --muted:#c4c1e5;
+    --primary:#8b5cf6; --primary-hover:#a78bfa; --success:#10d9b0;
+    --success-hover:#06b6a4; --warning:#fbbf24; --danger:#fb7185;
+  }
+  html { background:#080817; }
+  body { position:relative; isolation:isolate; color:#fbfaff; font-size:17px;
+    background:radial-gradient(ellipse at 12% 8%,rgba(124,58,237,.46),transparent 34%),
+      radial-gradient(ellipse at 88% 16%,rgba(6,182,212,.30),transparent 32%),
+      radial-gradient(ellipse at 52% 100%,rgba(236,72,153,.22),transparent 38%),
+      linear-gradient(135deg,#080817 0%,#11112d 48%,#090d20 100%); background-attachment:fixed; }
+  body::before { content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.30;
+    background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px); background-size:38px 38px; }
+  #backgroundVideoLayer { position:fixed; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2; pointer-events:none; opacity:.42; display:none; }
+  header { background:rgba(9,9,28,.58)!important; border-bottom:1px solid rgba(167,139,250,.32)!important; -webkit-backdrop-filter:blur(24px) saturate(165%); backdrop-filter:blur(24px) saturate(165%); box-shadow:0 12px 40px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.12); }
+  .card,.stat-box,.radio-box,.progress-wrap,input[type="file"],input[type="text"],input[type="number"],select,textarea,th,.smart-name { -webkit-backdrop-filter:blur(22px) saturate(170%); backdrop-filter:blur(22px) saturate(170%); }
+  .card { background:linear-gradient(145deg,rgba(255,255,255,.105),rgba(255,255,255,.035))!important; border:1px solid rgba(196,181,253,.30)!important; box-shadow:0 20px 55px rgba(0,0,0,.30),inset 0 1px rgba(255,255,255,.16); }
+  .stat-box { background:rgba(255,255,255,.075)!important; border-color:rgba(103,232,249,.22)!important; }
+  input[type="file"],input[type="text"],input[type="number"],select,textarea,.radio-box,.progress-wrap { background:rgba(5,7,25,.42)!important; border-color:rgba(165,180,252,.30)!important; color:#fff!important; }
+  input::placeholder,textarea::placeholder { color:rgba(226,232,255,.56); }
+  th { background:rgba(139,92,246,.18)!important; color:#e9d5ff!important; }
+  td { border-color:rgba(196,181,253,.17); }
+  .brand-logo { background:linear-gradient(135deg,#8b5cf6,#06b6d4 55%,#ec4899); box-shadow:0 0 28px rgba(139,92,246,.42); }
+  .brand-title span { color:#c4b5fd; }
+  .nav-btn { color:#e9e7ff; background:rgba(255,255,255,.065); border:1px solid rgba(196,181,253,.24); transition:all .2s ease; }
+  .nav-btn:hover { border-color:#67e8f9; color:#fff; box-shadow:0 0 18px rgba(34,211,238,.18); transform:translateY(-1px); }
+  .nav-btn.active { background:linear-gradient(110deg,rgba(139,92,246,.92),rgba(6,182,212,.78)); border-color:rgba(196,181,253,.65); box-shadow:0 8px 24px rgba(99,102,241,.28); }
+  .btn-primary { background:linear-gradient(110deg,#8b5cf6,#6366f1 55%,#0891b2); box-shadow:0 8px 22px rgba(99,102,241,.22); }
+  .btn-success { background:linear-gradient(110deg,#059669,#0d9488); }
+  .btn-warning { background:linear-gradient(110deg,#d97706,#ea580c); }
+  .btn-danger { background:linear-gradient(110deg,#e11d48,#be123c); }
+  .btn { border:1px solid rgba(255,255,255,.14); box-shadow:0 8px 22px rgba(0,0,0,.16); }
+  .progress-bar { background:linear-gradient(90deg,#8b5cf6,#06b6d4,#10d9b0); }
+  .telegram-tag { position:fixed; left:16px; bottom:16px; z-index:100; display:inline-flex; align-items:center; gap:8px; padding:12px 17px; border:1px solid rgba(103,232,249,.52); border-radius:999px; color:#ecfeff; text-decoration:none; background:linear-gradient(120deg,rgba(8,145,178,.46),rgba(109,40,217,.48)); box-shadow:0 10px 32px rgba(0,0,0,.32),0 0 24px rgba(34,211,238,.16),inset 0 1px rgba(255,255,255,.18); -webkit-backdrop-filter:blur(20px); backdrop-filter:blur(20px); font-size:15px; font-weight:800; transition:transform .2s,box-shadow .2s; }
+  .telegram-tag:hover { transform:translateY(-3px); box-shadow:0 14px 38px rgba(0,0,0,.38),0 0 30px rgba(34,211,238,.28); }
+  .telegram-tag b { color:#a5f3fc; }
+  .brand-title { font-size:25px; } .brand-logo { width:50px;height:50px;font-size:21px; } .badge { font-size:13px; }
+  .section-head h1 { font-size:31px; } .section-head p,label.field-label { font-size:17px; }
+  input[type="file"],input[type="text"],input[type="number"],select,textarea { font-size:16px; padding:14px 15px; }
+  .radio-box,.check-row { font-size:16px; } .btn { font-size:16px; padding:14px 19px; }
+  .stat-title { font-size:14px; } .stat-val { font-size:25px; } table { font-size:15px; } .hint,.smart-name { font-size:13px; }
+  @media(max-width:600px) { main{padding:20px 14px 82px}.section-head h1{font-size:25px}.brand-title{font-size:21px}.nav-btn{font-size:14px}.telegram-tag{left:10px;bottom:10px;font-size:12px;padding:10px 13px} }
+
+</style>
+</head>
+<body>
+
+<video id="backgroundVideoLayer" autoplay muted loop playsinline preload="metadata"></video>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-logo">TF</div>
+      <div>
+        <div class="brand-title">TextForge <span>Pro</span> <span class="badge">All 6-in-1</span></div>
+        <div style="font-size:13px;color:#cbd5e1;">100% Offline Local Text & Account Toolkit</div>
+      </div>
+    </div>
+    <nav>
+      <button class="nav-btn active" id="nav-extractor" onclick="switchTool('extractor')">1. Multi-Site Bundler</button>
+      <button class="nav-btn" id="nav-cleaner" onclick="switchTool('cleaner')">2. URL Cleaner</button>
+      <button class="nav-btn" id="nav-merger" onclick="switchTool('merger')">3. File Merger</button>
+      <button class="nav-btn" id="nav-dedupe" onclick="switchTool('dedupe')">4. Duplicate Remover</button>
+      <button class="nav-btn" id="nav-cutter" onclick="switchTool('cutter')">5. Line Cutter</button>
+      <button class="nav-btn" id="nav-gender" onclick="switchTool('gender')">6. Gender & Age</button>
+    </nav>
+  </div>
+</header>
+<a class="telegram-tag" href="https://t.me/ourtime9" target="_blank" rel="noopener noreferrer" aria-label="Message @ourtime9 on Telegram">✈ <span>Message me on Telegram</span> <b>@ourtime9</b></a>
+
+<main>
+
+
+
+  <!-- TOOL 1: MULTI-SITE URL EXTRACTOR & FOLDER BUNDLER -->
+  <section id="tool-extractor" class="tool-section active">
+    <div class="section-head">
+      <h1>1. Multi-Site URL Extractor & Folder Bundler</h1>
+      <p>Process massive files (10M+ lines) locally in fast 8MB chunks and export separate site folders into a single ZIP.</p>
+    </div>
+    <div class="grid-2">
+      <div>
+        <div class="card">
+          <label class="field-label">1. Select Big Text File (.txt)</label>
+          <input type="file" id="extFileInput" accept=".txt,.csv,.log">
+          <div id="extFileInfo" class="hint">Supports any file size (8MB streaming chunks)</div>
+
+          <label class="field-label mt-12">2. Target Site URLs / Domains</label>
+          <textarea id="extTargetUrls" rows="4" class="mono" placeholder="facebook.com&#10;netflix.com, amazon.com&#10;instagram.com"></textarea>
+          <div id="extDomainCount" class="hint">0 valid domains entered</div>
+
+          <label class="field-label mt-12">3. Output Format</label>
+          <div class="radio-row">
+            <label class="radio-box"><input type="radio" name="extFormat" value="mail:pass" checked> mail:pass</label>
+            <label class="radio-box"><input type="radio" name="extFormat" value="username:pass"> username:pass</label>
+            <label class="radio-box"><input type="radio" name="extFormat" value="full"> Full Line</label>
+          </div>
+
+          <label class="check-row">
+            <input type="checkbox" id="extDedupe" checked>
+            <span>Auto-remove duplicate accounts per site</span>
+          </label>
+
+          <button id="extStartBtn" class="btn btn-primary btn-full" onclick="runExtractor()">Extract & Separate Into Folders</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <div class="flex-between">
+            <span style="font-size:13px;font-weight:600;" id="extProgressText">Ready to scan...</span>
+            <span class="mono" style="font-size:13px;color:#818cf8;font-weight:700;" id="extProgressPct">0%</span>
+          </div>
+          <div class="progress-wrap"><div class="progress-bar" id="extProgressBar"></div></div>
+          <div class="stats-grid">
+            <div class="stat-box"><div class="stat-title">Lines Scanned</div><div class="stat-val mono" id="extStatScanned">0</div></div>
+            <div class="stat-box"><div class="stat-title">Matched Lines</div><div class="stat-val mono green" id="extStatMatched">0</div></div>
+            <div class="stat-box"><div class="stat-title">Dupes Removed</div><div class="stat-val mono amber" id="extStatDupes">0</div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="flex-between">
+            <div>
+              <div style="font-size:14px;font-weight:700;color:#fff;">Extracted Site Folders</div>
+              <div class="hint">Auto-named by domain, format, line count & date</div>
+            </div>
+            <button id="extZipBtn" class="btn btn-success" disabled onclick="downloadExtractorZip()">Download All Folders (.zip)</button>
+          </div>
+          <div id="extZipNameHint" class="smart-name mono hidden"></div>
+          <table>
+            <thead>
+              <tr>
+                <th>Site Folder</th>
+                <th>Format</th>
+                <th class="right">Count</th>
+                <th class="right">Single File</th>
+              </tr>
+            </thead>
+            <tbody id="extTableBody">
+              <tr><td colspan="4" style="text-align:center;color:#64748b;padding:24px;">No sites extracted yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOOL 2: URL CLEANER -->
+  <section id="tool-cleaner" class="tool-section">
+    <div class="section-head">
+      <h1>2. URL Cleaner & Credential Extractor</h1>
+      <p>Supports URL:mail:pass, URL:user:pass, and mail:pass | userName = ... | Gender = ... formats.</p>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <label class="field-label">Select Text File (.txt)</label>
+        <input type="file" id="cleanFileInput" accept=".txt,.csv,.log">
+
+        <label class="field-label mt-12">Output Format</label>
+        <div class="radio-row cols-2">
+          <label class="radio-box"><input type="radio" name="cleanFormat" value="mail:pass" checked> mail:pass</label>
+          <label class="radio-box"><input type="radio" name="cleanFormat" value="username:pass"> username:pass</label>
+        </div>
+
+        <label class="check-row">
+          <input type="checkbox" id="cleanDedupe" checked>
+          <span>Auto-remove duplicate accounts</span>
+        </label>
+
+        <button class="btn btn-primary btn-full" onclick="runUrlCleaner()">Clean & Extract</button>
+      </div>
+
+      <div class="card">
+        <div class="flex-between">
+          <span style="font-size:14px;font-weight:700;">Cleaned Output Preview</span>
+          <span class="mono" style="font-size:12px;color:#34d399;" id="cleanStats">0 lines ready</span>
+        </div>
+        <textarea id="cleanPreview" rows="9" readonly class="mono mt-12" placeholder="Cleaned lines will appear here..."></textarea>
+        <div id="cleanFilenameHint" class="smart-name mono hidden"></div>
+        <button id="cleanDownloadBtn" class="btn btn-success btn-full" disabled onclick="downloadCleanerResult()">Download Cleaned File</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOOL 3: FILE MERGER -->
+  <section id="tool-merger" class="tool-section">
+    <div class="section-head">
+      <h1>3. File Merger</h1>
+      <p>Select multiple .txt files (unlimited) and merge them into a single clean text file.</p>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <label class="field-label">Select Multiple Text Files (Unlimited .txt)</label>
+        <input type="file" id="mergeFilesInput" accept=".txt,.csv,.log" multiple>
+        <div id="mergeSelectedCount" class="hint">0 files selected</div>
+
+        <label class="check-row">
+          <input type="checkbox" id="mergeSkipEmpty" checked>
+          <span>Skip empty blank lines</span>
+        </label>
+        <label class="check-row">
+          <input type="checkbox" id="mergeDedupe">
+          <span>Also remove duplicate lines while merging</span>
+        </label>
+
+        <button class="btn btn-primary btn-full" onclick="runFileMerger()">Merge All Files</button>
+      </div>
+
+      <div class="card">
+        <div class="flex-between">
+          <span style="font-size:14px;font-weight:700;">Merged Summary & Preview</span>
+          <span class="mono" style="font-size:12px;color:#34d399;" id="mergeStats">0 total lines</span>
+        </div>
+        <textarea id="mergePreview" rows="9" readonly class="mono mt-12" placeholder="Merged output preview will appear here..."></textarea>
+        <div id="mergeFilenameHint" class="smart-name mono hidden"></div>
+        <button id="mergeDownloadBtn" class="btn btn-success btn-full" disabled onclick="downloadMergedResult()">Download Single Merged File</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOOL 4: DUPLICATE REMOVER -->
+  <section id="tool-dedupe" class="tool-section">
+    <div class="section-head">
+      <h1>4. Duplicate Remover</h1>
+      <p>Detect duplicates by email address only or exact full line, and download Unique & Duplicate files separately.</p>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <label class="field-label">Select Text File (.txt)</label>
+        <input type="file" id="dedupeFileInput" accept=".txt,.csv,.log">
+
+        <label class="field-label mt-12">Detection Mode</label>
+        <div class="radio-row cols-2">
+          <label class="radio-box"><input type="radio" name="dedupeMode" value="email" checked> Match by Email Only</label>
+          <label class="radio-box"><input type="radio" name="dedupeMode" value="exact"> Match by Exact Full Line</label>
+        </div>
+
+        <button class="btn btn-primary btn-full" onclick="runDuplicateRemover()">Find & Remove Duplicates</button>
+      </div>
+
+      <div class="card">
+        <div class="stats-grid cols-2" style="margin-top:0;">
+          <div class="stat-box"><div class="stat-title">Unique (Clean) Lines</div><div class="stat-val mono green" id="dedupeUniqueCount">0</div></div>
+          <div class="stat-box"><div class="stat-title">Duplicates Found</div><div class="stat-val mono amber" id="dedupeDupCount">0</div></div>
+        </div>
+        <textarea id="dedupePreview" rows="7" readonly class="mono mt-12" placeholder="Unique lines preview..."></textarea>
+        <div class="btn-row">
+          <button id="dedupeDlUniqueBtn" class="btn btn-success" disabled onclick="downloadDedupeFile('unique')">Download Unique (Clean) File</button>
+          <button id="dedupeDlDupBtn" class="btn btn-warning" disabled onclick="downloadDedupeFile('duplicate')">Download Duplicate File</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOOL 5: LINE CUTTER -->
+  <section id="tool-cutter" class="tool-section">
+    <div class="section-head">
+      <h1>5. Line Cutter</h1>
+      <p>Remove lines from top, bottom, a specific range, or specific line numbers and export both parts.</p>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <label class="field-label">Select Text File (.txt)</label>
+        <input type="file" id="cutFileInput" accept=".txt,.csv,.log">
+
+        <label class="field-label mt-12">Removal Mode</label>
+        <select id="cutMode" onchange="updateCutterInputs()">
+          <option value="top">Remove First N Lines (From Top)</option>
+          <option value="bottom">Remove Last N Lines (From Bottom)</option>
+          <option value="range">Remove Middle / Specific Range (Start to End)</option>
+          <option value="specific">Remove Specific Line Numbers / Multiple Ranges</option>
+        </select>
+
+        <div id="cutInputSingle" class="mt-12">
+          <label class="field-label" id="cutSingleLabel">How many lines to remove from start:</label>
+          <input type="number" id="cutNValue" value="100" min="1" class="mono">
+        </div>
+
+        <div id="cutInputRange" class="two-cols mt-12 hidden">
+          <div>
+            <label class="field-label">Start Line Number:</label>
+            <input type="number" id="cutStartLine" value="10" min="1" class="mono">
+          </div>
+          <div>
+            <label class="field-label">End Line Number:</label>
+            <input type="number" id="cutEndLine" value="50" min="1" class="mono">
+          </div>
+        </div>
+
+        <div id="cutInputSpecific" class="mt-12 hidden">
+          <label class="field-label">Enter Line Numbers or Ranges (comma separated):</label>
+          <input type="text" id="cutSpecificList" class="mono" placeholder="1, 5, 10-25, 100-150">
+        </div>
+
+        <button class="btn btn-primary btn-full" onclick="runLineCutter()">Cut & Split Lines</button>
+      </div>
+
+      <div class="card">
+        <div class="stats-grid cols-2" style="margin-top:0;">
+          <div class="stat-box"><div class="stat-title">Remaining Lines</div><div class="stat-val mono green" id="cutRemainCount">0</div></div>
+          <div class="stat-box"><div class="stat-title">Removed Lines</div><div class="stat-val mono red" id="cutRemovedCount">0</div></div>
+        </div>
+        <textarea id="cutPreview" rows="7" readonly class="mono mt-12" placeholder="Remaining lines preview..."></textarea>
+        <div class="btn-row">
+          <button id="cutDlRemainBtn" class="btn btn-success" disabled onclick="downloadCutterFile('remaining')">Download Remaining Lines File</button>
+          <button id="cutDlRemovedBtn" class="btn btn-danger" disabled onclick="downloadCutterFile('removed')">Download Removed Lines File</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOOL 6: GENDER & AGE FILTER -->
+  <section id="tool-gender" class="tool-section">
+    <div class="section-head">
+      <h1>6. Gender & Age Filter</h1>
+      <p>Filter profiles containing Gender = Male/Female and Age, sort by age, and export in your preferred format.</p>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <label class="field-label">Select Text File (.txt)</label>
+        <input type="file" id="gaFileInput" accept=".txt,.csv,.log">
+
+        <div class="two-cols mt-12">
+          <div>
+            <label class="field-label">Select Gender:</label>
+            <select id="gaGenderSelect">
+              <option value="all">All Genders (Male & Female)</option>
+              <option value="male">Male Only</option>
+              <option value="female">Female Only</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label">Auto Sort by Age:</label>
+            <select id="gaSortSelect">
+              <option value="asc">Youngest to Oldest (Low to High)</option>
+              <option value="desc">Oldest to Youngest (High to Low)</option>
+              <option value="none">Keep Original Order</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="two-cols mt-12">
+          <div>
+            <label class="field-label">Minimum Age (From):</label>
+            <input type="number" id="gaMinAge" value="20" min="0" max="120" class="mono">
+          </div>
+          <div>
+            <label class="field-label">Maximum Age (To):</label>
+            <input type="number" id="gaMaxAge" value="35" min="0" max="120" class="mono">
+          </div>
+        </div>
+
+        <label class="field-label mt-12">Output Format:</label>
+        <select id="gaOutputFormat">
+          <option value="full">Keep Full Line (With Gender, Age & Info)</option>
+          <option value="mail:pass">Extract Only mail:pass</option>
+          <option value="username:pass">Extract Only username:pass</option>
+        </select>
+
+        <button class="btn btn-primary btn-full" onclick="runGenderAgeFilter()">Filter & Sort by Age</button>
+      </div>
+
+      <div class="card">
+        <div class="flex-between">
+          <span style="font-size:14px;font-weight:700;">Filtered & Sorted Output</span>
+          <span class="mono" style="font-size:12px;color:#34d399;" id="gaStats">0 matching profiles</span>
+        </div>
+        <textarea id="gaPreview" rows="9" readonly class="mono mt-12" placeholder="Filtered results will appear here..."></textarea>
+        <div id="gaFilenameHint" class="smart-name mono hidden"></div>
+        <button id="gaDownloadBtn" class="btn btn-success btn-full" disabled onclick="downloadGenderAgeResult()">Download Filtered & Sorted File</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+
+// LOCKED BACKGROUND VIDEO: replace the URL below with your GitHub RAW video URL.
+// No visitor-facing controls are provided; visitors cannot change the background from the page.
+const TEXTFORGE_BACKGROUND_VIDEO_URL = 'PASTE_YOUR_GITHUB_RAW_VIDEO_URL_HERE';
+(function loadLockedBackgroundVideo() {
+  const video = document.getElementById('backgroundVideoLayer');
+  const url = TEXTFORGE_BACKGROUND_VIDEO_URL;
+  if (!url || url.includes('PASTE_YOUR_GITHUB_RAW_VIDEO_URL_HERE')) return;
+  video.src = url;
+  video.style.display = 'block';
+  video.addEventListener('canplay', () => video.play().catch(() => {}), { once: true });
+})();
+
+// Navigation
+function switchTool(id) {
+  document.querySelectorAll('.tool-section').forEach(el => el.classList.remove('active'));
+  document.getElementById('tool-' + id).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+  document.getElementById('nav-' + id).classList.add('active');
+}
+
+function getTodayDate() {
+  return new Date().toISOString().split('T')[0];
+}
+
+function sanitizeName(str) {
+  return str.replace(/\.[^/.]+$/, '').replace(/[^a-zA-Z0-9.-]/g, '_').replace(/_+/g, '_');
+}
+
+function formatBytes(bytes) {
+  if (!bytes) return '0 B';
+  const k = 1024;
+  const sizes = ['B', 'KB', 'MB', 'GB'];
+  const i = Math.floor(Math.log(bytes) / Math.log(k));
+  return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+}
+
+function triggerBlobDownload(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+
+function downloadTextLines(lines, filename) {
+  const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+  triggerBlobDownload(blob, filename);
+}
+
+function parseCredentialPair(rawLine, mode) {
+  if (mode === 'full') return rawLine;
+  const basePart = rawLine.split('|')[0].trim();
+  const withoutProto = basePart.replace(/https?:\/\//gi, '');
+  const tokens = withoutProto.split(/[:;\t]+/).map(t => t.trim()).filter(Boolean);
+  if (tokens.length < 2) return null;
+
+  let user = '';
+  let pass = '';
+  if (tokens.length === 2) {
+    user = tokens[0];
+    pass = tokens[1];
+  } else {
+    const emailIdx = tokens.findIndex(t => t.includes('@') && t.includes('.'));
+    if (emailIdx !== -1 && emailIdx < tokens.length - 1) {
+      user = tokens[emailIdx];
+      pass = tokens.slice(emailIdx + 1).join(':');
+    } else {
+      user = tokens[tokens.length - 2];
+      pass = tokens[tokens.length - 1];
+    }
+  }
+  if (!user || !pass) return null;
+  if (mode === 'mail:pass' && (!user.includes('@') || !user.includes('.'))) return null;
+  return user + ':' + pass;
+}
+
+// Pure Offline ZIP Generator (Zero External Libraries Needed)
+function buildZipBlob(filesMap) {
+  const encoder = new TextEncoder();
+  const crcTable = new Uint32Array(256);
+  for (let i = 0; i < 256; i++) {
+    let c = i;
+    for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+    crcTable[i] = c;
+  }
+  function crc32(bytes) {
+    let crc = 0xFFFFFFFF;
+    for (let i = 0; i < bytes.length; i++) crc = crcTable[(crc ^ bytes[i]) & 0xFF] ^ (crc >>> 8);
+    return (crc ^ 0xFFFFFFFF) >>> 0;
+  }
+
+  const localParts = [];
+  const centralParts = [];
+  let offset = 0;
+  let fileCount = 0;
+
+  for (const [path, content] of Object.entries(filesMap)) {
+    const nameBytes = encoder.encode(path);
+    const dataBytes = encoder.encode(content);
+    const crc = crc32(dataBytes);
+    const size = dataBytes.length;
+
+    const localHeader = new Uint8Array(30 + nameBytes.length);
+    const lv = new DataView(localHeader.buffer);
+    lv.setUint32(0, 0x04034b50, true);
+    lv.setUint16(4, 20, true);
+    lv.setUint16(6, 0x0800, true);
+    lv.setUint16(8, 0, true);
+    lv.setUint16(10, 0, true);
+    lv.setUint16(12, 0, true);
+    lv.setUint32(14, crc, true);
+    lv.setUint32(18, size, true);
+    lv.setUint32(22, size, true);
+    lv.setUint16(26, nameBytes.length, true);
+    lv.setUint16(28, 0, true);
+    localHeader.set(nameBytes, 30);
+
+    localParts.push(localHeader, dataBytes);
+
+    const centralHeader = new Uint8Array(46 + nameBytes.length);
+    const cv = new DataView(centralHeader.buffer);
+    cv.setUint32(0, 0x02014b50, true);
+    cv.setUint16(4, 20, true);
+    cv.setUint16(6, 20, true);
+    cv.setUint16(8, 0x0800, true);
+    cv.setUint16(10, 0, true);
+    cv.setUint16(12, 0, true);
+    cv.setUint16(14, 0, true);
+    cv.setUint32(16, crc, true);
+    cv.setUint32(20, size, true);
+    cv.setUint32(24, size, true);
+    cv.setUint16(28, nameBytes.length, true);
+    cv.setUint16(30, 0, true);
+    cv.setUint16(32, 0, true);
+    cv.setUint16(34, 0, true);
+    cv.setUint16(36, 0, true);
+    cv.setUint32(38, 0, true);
+    cv.setUint32(42, offset, true);
+    centralHeader.set(nameBytes, 46);
+
+    centralParts.push(centralHeader);
+    offset += localHeader.length + dataBytes.length;
+    fileCount++;
+  }
+
+  const centralSize = centralParts.reduce((acc, p) => acc + p.length, 0);
+  const eocd = new Uint8Array(22);
+  const ev = new DataView(eocd.buffer);
+  ev.setUint32(0, 0x06054b50, true);
+  ev.setUint16(4, 0, true);
+  ev.setUint16(6, 0, true);
+  ev.setUint16(8, fileCount, true);
+  ev.setUint16(10, fileCount, true);
+  ev.setUint32(12, centralSize, true);
+  ev.setUint32(16, offset, true);
+  ev.setUint16(20, 0, true);
+
+  return new Blob([...localParts, ...centralParts, eocd], { type: 'application/zip' });
+}
+
+// ==========================================
+// TOOL 1: MULTI-SITE EXTRACTOR & BUNDLER
+// ==========================================
+let extData = {};
+let extCurrentFmt = 'mail:pass';
+let extRunning = false;
+
+document.getElementById('extFileInput').addEventListener('change', (e) => {
+  const f = e.target.files[0];
+  if (!f) return;
+  document.getElementById('extFileInfo').textContent = 'Selected: ' + f.name + ' (' + formatBytes(f.size) + ')';
+});
+
+document.getElementById('extTargetUrls').addEventListener('input', (e) => {
+  const list = parseDomains(e.target.value);
+  document.getElementById('extDomainCount').textContent = list.length + ' valid domain(s)';
+});
+
+function parseDomains(raw) {
+  const items = raw.split(/[\s,;\n\r]+/).map(s => s.trim().toLowerCase()).filter(Boolean);
+  const set = new Set();
+  items.forEach(item => {
+    const clean = item.replace(/^https?:\/\//, '').replace(/^www\./, '').split('/')[0].split(':')[0];
+    if (clean && clean.includes('.')) set.add(clean);
+  });
+  return Array.from(set);
+}
+
+async function runExtractor() {
+  if (extRunning) return;
+  const file = document.getElementById('extFileInput').files[0];
+  const domains = parseDomains(document.getElementById('extTargetUrls').value);
+  const format = document.querySelector('input[name="extFormat"]:checked').value;
+  const dedupe = document.getElementById('extDedupe').checked;
+
+  if (!file) return alert('Please select a source .txt file first.');
+  if (domains.length === 0) return alert('Please enter at least one valid domain.');
+
+  extRunning = true;
+  extCurrentFmt = format;
+  extData = {};
+  const sets = {};
+  domains.forEach(d => {
+    extData[d] = [];
+    if (dedupe) sets[d] = new Set();
+  });
+
+  const btn = document.getElementById('extStartBtn');
+  btn.disabled = true;
+  document.getElementById('extZipBtn').disabled = true;
+
+  const CHUNK = 8 * 1024 * 1024;
+  let offset = 0;
+  let leftover = '';
+  let scanned = 0, matched = 0, dupes = 0;
+
+  const processBatch = (lines) => {
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i].trim();
+      if (!line) continue;
+      scanned++;
+      const lower = line.toLowerCase();
+      for (let j = 0; j < domains.length; j++) {
+        const dom = domains[j];
+        if (lower.includes(dom)) {
+          const out = parseCredentialPair(line, format);
+          if (out) {
+            if (dedupe) {
+              if (!sets[dom].has(out)) {
+                sets[dom].add(out);
+                extData[dom].push(out);
+                matched++;
+              } else {
+                dupes++;
+              }
+            } else {
+              extData[dom].push(out);
+              matched++;
+            }
+          }
+        }
+      }
+    }
+  };
+
+  while (offset < file.size) {
+    const slice = file.slice(offset, offset + CHUNK);
+    const text = leftover + await slice.text();
+    const lastNl = text.lastIndexOf('\n');
+    if (lastNl !== -1) {
+      processBatch(text.slice(0, lastNl).split(/\r?\n/));
+      leftover = text.slice(lastNl + 1);
+    } else {
+      leftover = text;
+    }
+    offset += CHUNK;
+    const pct = Math.min(100, Math.round((offset / file.size) * 100));
+    document.getElementById('extProgressBar').style.width = pct + '%';
+    document.getElementById('extProgressPct').textContent = pct + '%';
+    document.getElementById('extProgressText').textContent = 'Scanning ' + formatBytes(Math.min(offset, file.size)) + ' / ' + formatBytes(file.size) + '...';
+    document.getElementById('extStatScanned').textContent = scanned.toLocaleString();
+    document.getElementById('extStatMatched').textContent = matched.toLocaleString();
+    document.getElementById('extStatDupes').textContent = dupes.toLocaleString();
+    await new Promise(r => setTimeout(r, 0));
+  }
+
+  if (leftover.trim()) processBatch([leftover]);
+
+  document.getElementById('extStatScanned').textContent = scanned.toLocaleString();
+  document.getElementById('extStatMatched').textContent = matched.toLocaleString();
+  document.getElementById('extStatDupes').textContent = dupes.toLocaleString();
+  document.getElementById('extProgressBar').style.width = '100%';
+  document.getElementById('extProgressPct').textContent = '100%';
+  document.getElementById('extProgressText').textContent = 'Completed! Scanned ' + scanned.toLocaleString() + ' lines.';
+
+  renderExtractorTable(domains, matched);
+  extRunning = false;
+  btn.disabled = false;
+}
+
+function getExtZipName(activeDoms, total) {
+  const fmt = extCurrentFmt.replace(':', '-');
+  const label = activeDoms.length <= 2
+    ? activeDoms.map(sanitizeName).join('_')
+    : sanitizeName(activeDoms[0]) + '_plus-' + (activeDoms.length - 1) + '-sites';
+  return label + '_' + fmt + '_' + total + '-lines_' + getTodayDate() + '.zip';
+}
+
+function renderExtractorTable(domains, totalMatched) {
+  const tbody = document.getElementById('extTableBody');
+  tbody.innerHTML = '';
+  const active = domains.filter(d => extData[d].length > 0);
+  const hint = document.getElementById('extZipNameHint');
+
+  if (active.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:#fbbf24;padding:20px;">No matches found for the entered domains & format.</td></tr>';
+    hint.classList.add('hidden');
+    return;
+  }
+
+  document.getElementById('extZipBtn').disabled = false;
+  hint.textContent = 'Smart ZIP Name: ' + getExtZipName(active, totalMatched);
+  hint.classList.remove('hidden');
+
+  domains.forEach(dom => {
+    const cnt = extData[dom].length;
+    const tr = document.createElement('tr');
+    tr.innerHTML =
+      '<td class="mono" style="color:#fff;">' + dom + '/</td>' +
+      '<td class="mono" style="color:#94a3b8;">' + extCurrentFmt + '</td>' +
+      '<td class="right mono" style="font-weight:700;color:' + (cnt > 0 ? '#34d399' : '#64748b') + ';">' + cnt.toLocaleString() + '</td>' +
+      '<td class="right">' + (cnt > 0 ? '<button class="btn btn-primary" style="padding:5px 10px;font-size:11px;" onclick="downloadSingleExtSite(\'' + dom + '\')">Download .txt</button>' : '—') + '</td>';
+    tbody.appendChild(tr);
+  });
+}
+
+function downloadSingleExtSite(dom) {
+  const lines = extData[dom];
+  if (!lines || !lines.length) return;
+  const fmt = extCurrentFmt.replace(':', '-');
+  downloadTextLines(lines, sanitizeName(dom) + '_' + fmt + '_' + lines.length + '-lines_' + getTodayDate() + '.txt');
+}
+
+function downloadExtractorZip() {
+  const active = Object.keys(extData).filter(d => extData[d].length > 0);
+  if (!active.length) return;
+  const fmt = extCurrentFmt.replace(':', '-');
+  const date = getTodayDate();
+  let total = 0;
+  const filesMap = {};
+
+  active.forEach(dom => {
+    const lines = extData[dom];
+    total += lines.length;
+    const folder = sanitizeName(dom);
+    filesMap[folder + '/' + folder + '_' + fmt + '_' + lines.length + '-lines_' + date + '.txt'] = lines.join('\n');
+  });
+
+  const zipBlob = buildZipBlob(filesMap);
+  triggerBlobDownload(zipBlob, getExtZipName(active, total));
+}
+
+// ==========================================
+// TOOL 2: URL CLEANER
+// ==========================================
+let cleanResultLines = [];
+let cleanSmartName = '';
+
+async function runUrlCleaner() {
+  const file = document.getElementById('cleanFileInput').files[0];
+  if (!file) return alert('Please select a .txt file first.');
+  const mode = document.querySelector('input[name="cleanFormat"]:checked').value;
+  const dedupe = document.getElementById('cleanDedupe').checked;
+
+  const text = await file.text();
+  const lines = text.split(/\r?\n/);
+  const seen = dedupe ? new Set() : null;
+  cleanResultLines = [];
+
+  for (let line of lines) {
+    const trimmed = line.trim();
+    if (!trimmed) continue;
+    const parsed = parseCredentialPair(trimmed, mode);
+    if (parsed) {
+      if (dedupe) {
+        if (!seen.has(parsed)) {
+          seen.add(parsed);
+          cleanResultLines.push(parsed);
+        }
+      } else {
+        cleanResultLines.push(parsed);
+      }
+    }
+  }
+
+  const base = sanitizeName(file.name);
+  const fmtSlug = mode.replace(':', '-');
+  cleanSmartName = base + '_cleaned_' + fmtSlug + '_' + cleanResultLines.length + '-lines_' + getTodayDate() + '.txt';
+
+  document.getElementById('cleanStats').textContent = cleanResultLines.length.toLocaleString() + ' cleaned lines';
+  document.getElementById('cleanPreview').value = cleanResultLines.slice(0, 150).join('\n');
+  const hint = document.getElementById('cleanFilenameHint');
+  hint.textContent = 'Smart Filename: ' + cleanSmartName;
+  hint.classList.remove('hidden');
+  document.getElementById('cleanDownloadBtn').disabled = cleanResultLines.length === 0;
+}
+
+function downloadCleanerResult() {
+  if (cleanResultLines.length) downloadTextLines(cleanResultLines, cleanSmartName);
+}
+
+// ==========================================
+// TOOL 3: FILE MERGER
+// ==========================================
+let mergedLines = [];
+let mergedSmartName = '';
+
+document.getElementById('mergeFilesInput').addEventListener('change', (e) => {
+  document.getElementById('mergeSelectedCount').textContent = e.target.files.length + ' file(s) selected';
+});
+
+async function runFileMerger() {
+  const files = document.getElementById('mergeFilesInput').files;
+  if (!files.length) return alert('Please select at least one .txt file.');
+
+  const skipEmpty = document.getElementById('mergeSkipEmpty').checked;
+  const dedupe = document.getElementById('mergeDedupe').checked;
+  const seen = dedupe ? new Set() : null;
+  mergedLines = [];
+
+  for (let f of files) {
+    const text = await f.text();
+    const lines = text.split(/\r?\n/);
+    for (let line of lines) {
+      const val = skipEmpty ? line.trim() : line;
+      if (skipEmpty && !val) continue;
+      if (dedupe) {
+        if (!seen.has(val)) {
+          seen.add(val);
+          mergedLines.push(val);
+        }
+      } else {
+        mergedLines.push(val);
+      }
+    }
+  }
+
+  const dedupeTag = dedupe ? '_deduped' : '';
+  mergedSmartName = 'merged_' + files.length + '-files' + dedupeTag + '_' + mergedLines.length + '-lines_' + getTodayDate() + '.txt';
+
+  document.getElementById('mergeStats').textContent = mergedLines.length.toLocaleString() + ' total lines from ' + files.length + ' files';
+  document.getElementById('mergePreview').value = mergedLines.slice(0, 150).join('\n');
+  const hint = document.getElementById('mergeFilenameHint');
+  hint.textContent = 'Smart Filename: ' + mergedSmartName;
+  hint.classList.remove('hidden');
+  document.getElementById('mergeDownloadBtn').disabled = mergedLines.length === 0;
+}
+
+function downloadMergedResult() {
+  if (mergedLines.length) downloadTextLines(mergedLines, mergedSmartName);
+}
+
+// ==========================================
+// TOOL 4: DUPLICATE REMOVER
+// ==========================================
+let dedupeUniqueList = [];
+let dedupeDupList = [];
+let dedupeBaseName = 'file';
+
+async function runDuplicateRemover() {
+  const file = document.getElementById('dedupeFileInput').files[0];
+  if (!file) return alert('Please select a .txt file first.');
+  const mode = document.querySelector('input[name="dedupeMode"]:checked').value;
+  dedupeBaseName = sanitizeName(file.name);
+
+  const text = await file.text();
+  const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  const seen = new Set();
+  dedupeUniqueList = [];
+  dedupeDupList = [];
+
+  for (let line of lines) {
+    let key = line;
+    if (mode === 'email') {
+      const match = line.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/);
+      key = match ? match[0].toLowerCase() : line.toLowerCase();
+    }
+    if (!seen.has(key)) {
+      seen.add(key);
+      dedupeUniqueList.push(line);
+    } else {
+      dedupeDupList.push(line);
+    }
+  }
+
+  document.getElementById('dedupeUniqueCount').textContent = dedupeUniqueList.length.toLocaleString();
+  document.getElementById('dedupeDupCount').textContent = dedupeDupList.length.toLocaleString();
+  document.getElementById('dedupePreview').value = dedupeUniqueList.slice(0, 120).join('\n');
+  document.getElementById('dedupeDlUniqueBtn').disabled = dedupeUniqueList.length === 0;
+  document.getElementById('dedupeDlDupBtn').disabled = dedupeDupList.length === 0;
+}
+
+function downloadDedupeFile(type) {
+  const mode = document.querySelector('input[name="dedupeMode"]:checked').value;
+  if (type === 'unique' && dedupeUniqueList.length) {
+    downloadTextLines(dedupeUniqueList, dedupeBaseName + '_unique-by-' + mode + '_' + dedupeUniqueList.length + '-lines_' + getTodayDate() + '.txt');
+  } else if (type === 'duplicate' && dedupeDupList.length) {
+    downloadTextLines(dedupeDupList, dedupeBaseName + '_duplicates-by-' + mode + '_' + dedupeDupList.length + '-lines_' + getTodayDate() + '.txt');
+  }
+}
+
+// ==========================================
+// TOOL 5: LINE CUTTER
+// ==========================================
+let cutRemainList = [];
+let cutRemovedList = [];
+let cutBaseName = 'file';
+
+function updateCutterInputs() {
+  const mode = document.getElementById('cutMode').value;
+  document.getElementById('cutInputSingle').classList.toggle('hidden', mode !== 'top' && mode !== 'bottom');
+  document.getElementById('cutInputRange').classList.toggle('hidden', mode !== 'range');
+  document.getElementById('cutInputSpecific').classList.toggle('hidden', mode !== 'specific');
+
+  if (mode === 'top') document.getElementById('cutSingleLabel').textContent = 'How many lines to remove from start:';
+  if (mode === 'bottom') document.getElementById('cutSingleLabel').textContent = 'How many lines to remove from bottom:';
+}
+
+function parseLineNumberSpec(spec, maxLine) {
+  const targets = new Set();
+  const parts = spec.split(',').map(p => p.trim()).filter(Boolean);
+  for (let p of parts) {
+    if (p.includes('-')) {
+      const pair = p.split('-').map(Number);
+      if (!isNaN(pair[0]) && !isNaN(pair[1])) {
+        const start = Math.max(1, Math.min(pair[0], pair[1]));
+        const end = Math.min(maxLine, Math.max(pair[0], pair[1]));
+        for (let i = start; i <= end; i++) targets.add(i);
+      }
+    } else {
+      const num = Number(p);
+      if (!isNaN(num) && num >= 1 && num <= maxLine) targets.add(num);
+    }
+  }
+  return targets;
+}
+
+async function runLineCutter() {
+  const file = document.getElementById('cutFileInput').files[0];
+  if (!file) return alert('Please select a .txt file first.');
+  cutBaseName = sanitizeName(file.name);
+  const mode = document.getElementById('cutMode').value;
+
+  const text = await file.text();
+  const lines = text.split(/\r?\n/);
+  if (lines.length && lines[lines.length - 1] === '') lines.pop();
+
+  cutRemainList = [];
+  cutRemovedList = [];
+  const total = lines.length;
+
+  if (mode === 'top') {
+    const n = Math.max(0, parseInt(document.getElementById('cutNValue').value) || 0);
+    cutRemovedList = lines.slice(0, n);
+    cutRemainList = lines.slice(n);
+  } else if (mode === 'bottom') {
+    const n = Math.max(0, parseInt(document.getElementById('cutNValue').value) || 0);
+    const splitIdx = Math.max(0, total - n);
+    cutRemainList = lines.slice(0, splitIdx);
+    cutRemovedList = lines.slice(splitIdx);
+  } else if (mode === 'range') {
+    const start = Math.max(1, parseInt(document.getElementById('cutStartLine').value) || 1);
+    const end = Math.min(total, parseInt(document.getElementById('cutEndLine').value) || start);
+    for (let i = 0; i < total; i++) {
+      const lineNum = i + 1;
+      if (lineNum >= start && lineNum <= end) cutRemovedList.push(lines[i]);
+      else cutRemainList.push(lines[i]);
+    }
+  } else if (mode === 'specific') {
+    const spec = document.getElementById('cutSpecificList').value;
+    const removeSet = parseLineNumberSpec(spec, total);
+    for (let i = 0; i < total; i++) {
+      if (removeSet.has(i + 1)) cutRemovedList.push(lines[i]);
+      else cutRemainList.push(lines[i]);
+    }
+  }
+
+  document.getElementById('cutRemainCount').textContent = cutRemainList.length.toLocaleString();
+  document.getElementById('cutRemovedCount').textContent = cutRemovedList.length.toLocaleString();
+  document.getElementById('cutPreview').value = cutRemainList.slice(0, 120).join('\n');
+  document.getElementById('cutDlRemainBtn').disabled = cutRemainList.length === 0;
+  document.getElementById('cutDlRemovedBtn').disabled = cutRemovedList.length === 0;
+}
+
+function downloadCutterFile(part) {
+  if (part === 'remaining' && cutRemainList.length) {
+    downloadTextLines(cutRemainList, cutBaseName + '_remaining_' + cutRemainList.length + '-lines_' + getTodayDate() + '.txt');
+  } else if (part === 'removed' && cutRemovedList.length) {
+    downloadTextLines(cutRemovedList, cutBaseName + '_cut-removed_' + cutRemovedList.length + '-lines_' + getTodayDate() + '.txt');
+  }
+}
+
+// ==========================================
+// TOOL 6: GENDER & AGE FILTER
+// ==========================================
+let gaFilteredLines = [];
+let gaSmartName = '';
+
+async function runGenderAgeFilter() {
+  const file = document.getElementById('gaFileInput').files[0];
+  if (!file) return alert('Please select a .txt file first.');
+
+  const genderFilter = document.getElementById('gaGenderSelect').value;
+  const sortOrder = document.getElementById('gaSortSelect').value;
+  const minAge = parseInt(document.getElementById('gaMinAge').value) || 0;
+  const maxAge = parseInt(document.getElementById('gaMaxAge').value) || 150;
+  const outFmt = document.getElementById('gaOutputFormat').value;
+
+  const text = await file.text();
+  const lines = text.split(/\r?\n/);
+  const matchedRecords = [];
+
+  for (let line of lines) {
+    const trimmed = line.trim();
+    if (!trimmed) continue;
+
+    const gMatch = trimmed.match(/gender\s*=\s*(male|female)/i);
+    const aMatch = trimmed.match(/age\s*=\s*(\d+)/i);
+    if (!gMatch || !aMatch) continue;
+
+    const gender = gMatch[1].toLowerCase();
+    const age = parseInt(aMatch[1], 10);
+
+    if (genderFilter !== 'all' && gender !== genderFilter) continue;
+    if (age < minAge || age > maxAge) continue;
+
+    const formattedLine = parseCredentialPair(trimmed, outFmt);
+    if (formattedLine) {
+      matchedRecords.push({ age, text: formattedLine });
+    }
+  }
+
+  if (sortOrder === 'asc') {
+    matchedRecords.sort((a, b) => a.age - b.age);
+  } else if (sortOrder === 'desc') {
+    matchedRecords.sort((a, b) => b.age - a.age);
+  }
+
+  gaFilteredLines = matchedRecords.map(r => r.text);
+  const fmtSlug = outFmt.replace(':', '-');
+  gaSmartName = genderFilter + '_age-' + minAge + '-' + maxAge + '_' + fmtSlug + '_' + gaFilteredLines.length + '-lines_' + getTodayDate() + '.txt';
+
+  document.getElementById('gaStats').textContent = gaFilteredLines.length.toLocaleString() + ' matching profiles';
+  document.getElementById('gaPreview').value = gaFilteredLines.slice(0, 150).join('\n');
+  const hint = document.getElementById('gaFilenameHint');
+  hint.textContent = 'Smart Filename: ' + gaSmartName;
+  hint.classList.remove('hidden');
+  document.getElementById('gaDownloadBtn').disabled = gaFilteredLines.length === 0;
+}
+
+function downloadGenderAgeResult() {
+  if (gaFilteredLines.length) downloadTextLines(gaFilteredLines, gaSmartName);
+}
+</script>
+</body>
+</html>
